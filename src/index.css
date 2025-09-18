@@ -1,0 +1,379 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SuperSaaf Design System - Modern, Clean, Empowering
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    /* SuperSaaf Brand Colors */
+    --primary: 45 100% 50%; /* Vibrant Yellow #FEB900 */
+    --primary-foreground: 0 0% 10%;
+    --primary-light: 48 100% 88%;
+    --primary-dark: 42 100% 40%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 20%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 45 100% 95%; /* Light yellow accent */
+    --accent-foreground: 0 0% 20%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 95%;
+    --ring: 45 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* SuperSaaf Custom Colors */
+    --success: 120 60% 50%;
+    --success-light: 120 60% 95%;
+    --warning: 35 90% 55%;
+    --info: 210 100% 50%;
+    --golden: 45 100% 53%; /* #fec107 */
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-dark)));
+    --gradient-warm: linear-gradient(135deg, hsl(var(--primary-light)), hsl(var(--accent)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary) / 0.1), hsl(var(--accent)));
+
+    /* Shadows */
+    --shadow-warm: 0 10px 30px -10px hsl(var(--primary) / 0.2);
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.1);
+    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.3);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Font Variables - Default to Inter */
+    --font-heading: 'Inter', sans-serif;
+    --font-subheading: 'Inter', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 45 100% 55%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 85%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 45 100% 20%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 45 100% 55%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-dark)));
+    --gradient-warm: linear-gradient(135deg, hsl(var(--primary) / 0.8), hsl(var(--accent)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary) / 0.1), hsl(var(--accent)));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body) !important;
+    transition: font-family 0.2s ease;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  /* SuperSaaf Component Utilities */
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-warm {
+    box-shadow: var(--shadow-warm);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+
+  .hero-pattern {
+    background-image: 
+      radial-gradient(circle at 25% 25%, hsl(var(--primary) / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, hsl(var(--accent) / 0.1) 0%, transparent 50%);
+  }
+
+  /* Enhanced Font System with Maximum Specificity */
+  
+  /* Font Utility Classes */
+  .font-heading {
+    font-family: var(--font-heading) !important;
+  }
+
+  .font-subheading {
+    font-family: var(--font-subheading) !important;
+  }
+
+  .font-body {
+    font-family: var(--font-body) !important;
+  }
+
+  /* Comprehensive Font Application System */
+  
+  /* Default font for all elements */
+  html, body, * {
+    font-family: var(--font-body) !important;
+    transition: font-family 0.2s ease;
+  }
+
+  /* Heading Elements - Highest Priority */
+  h1, .text-6xl, .text-5xl, .text-4xl, .text-3xl {
+    font-family: var(--font-heading) !important;
+    font-weight: 700;
+  }
+  
+  h2, h3, .text-2xl {
+    font-family: var(--font-heading) !important;
+    font-weight: 600;
+  }
+  
+  h4, h5, h6 {
+    font-family: var(--font-heading) !important;
+    font-weight: 500;
+  }
+
+  /* Sub-heading Elements */
+  .text-xl, .text-lg {
+    font-family: var(--font-subheading) !important;
+  }
+  
+  .font-semibold:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(.text-6xl):not(.text-5xl):not(.text-4xl):not(.text-3xl):not(.text-2xl),
+  .font-medium:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(.text-6xl):not(.text-5xl):not(.text-4xl):not(.text-3xl):not(.text-2xl),
+  .font-bold:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(.text-6xl):not(.text-5xl):not(.text-4xl):not(.text-3xl):not(.text-2xl) {
+    font-family: var(--font-subheading) !important;
+  }
+
+  /* Body Text Elements */
+  p, span, div:not([class*="text-"]):not([class*="font-"]),
+  .text-base, .text-sm, .text-xs,
+  input, textarea, label, 
+  button:not([class*="text-"]),
+  a:not([class*="text-"]),
+  li, td, th, blockquote,
+  .text-muted-foreground {
+    font-family: var(--font-body) !important;
+  }
+
+  /* Section-specific font applications */
+  
+  /* Header Section */
+  header h1, header h2, header h3, header h4, header h5, header h6,
+  .header-title, nav a {
+    font-family: var(--font-heading) !important;
+  }
+  
+  /* Hero Section */
+  .hero-section h1, .hero-section h2,
+  .hero-title, .hero-subtitle {
+    font-family: var(--font-heading) !important;
+  }
+  
+  .hero-section p, .hero-description {
+    font-family: var(--font-body) !important;
+  }
+
+  /* Product Showcase */
+  .product-card h3, .product-title {
+    font-family: var(--font-subheading) !important;
+  }
+  
+  .product-description, .product-price {
+    font-family: var(--font-body) !important;
+  }
+
+  /* About Section */
+  .about-section h2, .about-title {
+    font-family: var(--font-heading) !important;
+  }
+  
+  .about-section p, .about-description {
+    font-family: var(--font-body) !important;
+  }
+
+  /* Contact Section */
+  .contact-section h2, .contact-title {
+    font-family: var(--font-heading) !important;
+  }
+  
+  .contact-form label, .contact-form input, .contact-form textarea {
+    font-family: var(--font-body) !important;
+  }
+
+  /* Footer */
+  .footer-section h3, .footer-title {
+    font-family: var(--font-subheading) !important;
+  }
+  
+  .footer-section p, .footer-section a, .footer-text {
+    font-family: var(--font-body) !important;
+  }
+
+  /* Admin Dashboard Specific */
+  .admin-dashboard * {
+    transition: font-family 0.2s ease !important;
+  }
+  
+  .admin-dashboard h1, .admin-dashboard h2, .admin-dashboard h3, 
+  .admin-dashboard h4, .admin-dashboard h5, .admin-dashboard h6,
+  .admin-dashboard .text-2xl, .admin-dashboard .text-xl {
+    font-family: var(--font-heading) !important;
+  }
+  
+  .admin-dashboard .text-lg, .admin-dashboard .font-semibold, 
+  .admin-dashboard .font-bold, .admin-dashboard .font-medium {
+    font-family: var(--font-subheading) !important;
+  }
+  
+  .admin-dashboard p, .admin-dashboard span, .admin-dashboard div:not([class*="text-"]),
+  .admin-dashboard .text-sm, .admin-dashboard .text-xs,
+  .admin-dashboard input, .admin-dashboard textarea, .admin-dashboard label {
+    font-family: var(--font-body) !important;
+  }
+
+  /* Cards and Components */
+  .card-header h3, .card-title {
+    font-family: var(--font-subheading) !important;
+  }
+  
+  .card-description, .card-content p {
+    font-family: var(--font-body) !important;
+  }
+
+  /* Buttons */
+  button, .btn {
+    font-family: var(--font-body) !important;
+    font-weight: 500;
+  }
+
+  /* Tables */
+  table th {
+    font-family: var(--font-subheading) !important;
+    font-weight: 600;
+  }
+  
+  table td {
+    font-family: var(--font-body) !important;
+  }
+
+  /* Forms */
+  form label {
+    font-family: var(--font-subheading) !important;
+    font-weight: 500;
+  }
+  
+  form input, form textarea, form select {
+    font-family: var(--font-body) !important;
+  }
+
+  /* Force font updates on dynamic content */
+  .font-updated {
+    animation: fontTransition 0.2s ease;
+  }
+
+  @keyframes fontTransition {
+    0% { opacity: 0.95; }
+    100% { opacity: 1; }
+  }
+
+  /* Override any inline styles */
+  [style*="font-family"] {
+    font-family: inherit !important;
+  }
+
+  /* Specific overrides for common patterns */
+  .text-center, .text-left, .text-right {
+    font-family: inherit !important;
+  }
+
+  /* Ensure selectability for font previews in admin */
+  .font-preview {
+    transition: all 0.3s ease !important;
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+  }
+
+  .font-preview:hover {
+    background-color: hsl(var(--muted) / 0.5);
+  }
+}

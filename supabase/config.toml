@@ -1,0 +1,7 @@
+project_id = "sdargoicpncntfsljlva"
+
+[functions.razorpay-payment]
+verify_jwt = false
+
+[functions.razorpay-verify]
+verify_jwt = false
